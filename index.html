@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' wss://*.web.telegram.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101416">
+  <meta name="referrer" content="no-referrer">
+  <title>Telegram Slideshow</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script type="module" crossorigin src="./assets/index-BPghdKJa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-tPCYddUs.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Telegram Slideshow home"><span class="brand-icon" aria-hidden="true">↗</span><span>Telegram <strong>Slideshow</strong></span></a>
+    <div class="header-actions"><button id="cacheButton" class="quiet" type="button">Cache</button><button id="lockButton" class="quiet" type="button" hidden>Lock</button><button id="helpButton" class="quiet" type="button">Keys <kbd>?</kbd></button></div>
+  </header>
+
+  <main>
+    <section id="setup" class="setup" aria-labelledby="setupTitle">
+      <div class="intro"><span class="eyebrow">YOUR CHANNELS, IN FOCUS</span><h1 id="setupTitle">Make room<br>for the view.</h1><p>Photos and videos from your Telegram channels, one frame at a time.</p><div class="intro-detail"><span class="accent-dot"></span> Made for touch. Ready for a keyboard.</div></div>
+      <div class="setup-card">
+        <div class="card-heading"><span id="stepLabel" class="eyebrow">01 / THIS DEVICE</span><span class="private-badge">Client only</span></div>
+        <div id="connecting" class="stage"><h2>Opening your session…</h2><p class="muted">Checking this device's encrypted Telegram login.</p></div>
+        <form id="vaultForm" class="stage" hidden autocomplete="off">
+          <h2>Protect your login</h2><p class="muted">Choose a local passphrase to encrypt your saved Telegram session on this iPad. This is separate from Telegram's password.</p>
+          <label for="vaultPassphrase">Local passphrase</label><input id="vaultPassphrase" type="password" autocomplete="new-password" required minlength="10" maxlength="256" placeholder="At least 10 characters">
+          <label for="vaultRepeat">Repeat passphrase</label><input id="vaultRepeat" type="password" autocomplete="new-password" required minlength="10" maxlength="256">
+          <button class="primary wide" type="submit">Create local vault <span aria-hidden="true">→</span></button>
+          <p class="fine">Your session stays encrypted on this device. Cached media is stored locally without encryption. Keep this device and the site you load the app from trusted.</p>
+        </form>
+        <form id="unlockForm" class="stage" hidden autocomplete="off">
+          <h2>Welcome back</h2><p class="muted">Unlock the saved Telegram session on this device.</p>
+          <label for="unlockPassphrase">Local passphrase</label><input id="unlockPassphrase" type="password" autocomplete="current-password" required maxlength="256">
+          <button class="primary wide" type="submit">Unlock this device <span aria-hidden="true">→</span></button>
+          <p class="fine">Forgot it? Clear this site's data in Safari, then sign in again. Remove the old session in Telegram → Settings → Devices.</p>
+        </form>
+        <form id="credentialsForm" class="stage" hidden autocomplete="off">
+          <h2>Connect Telegram</h2><p class="muted">Use your own API credentials from <a href="https://my.telegram.org/apps" target="_blank" rel="noopener noreferrer">my.telegram.org/apps ↗</a>.</p>
+          <label for="apiId">API ID</label><input id="apiId" name="api_id" type="text" inputmode="numeric" pattern="[0-9]+" required maxlength="12" placeholder="12345678" autocomplete="off">
+          <label for="apiHash">API hash</label><input id="apiHash" name="api_hash" type="password" required minlength="32" maxlength="32" placeholder="Your 32-character API hash" autocomplete="off" spellcheck="false">
+          <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required maxlength="32" placeholder="+1 555 123 4567" autocomplete="tel">
+          <button class="primary wide" type="submit">Send login code <span aria-hidden="true">→</span></button>
+          <p class="fine">This app connects directly to Telegram. Your saved API credentials and session are encrypted on this device; your phone code and Telegram password are not saved.</p>
+        </form>
+        <form id="codeForm" class="stage" hidden autocomplete="off">
+          <h2>Check Telegram</h2><p class="muted">Enter the login code Telegram sent to your app or phone. Never share this code with another person.</p>
+          <label for="code">Login code</label><input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="20" placeholder="12345">
+          <button class="primary wide" type="submit">Verify code <span aria-hidden="true">→</span></button>
+          <button class="quiet wide restart-auth" type="button">Start over</button>
+        </form>
+        <form id="passwordForm" class="stage" hidden autocomplete="off">
+          <h2>One more step</h2><p class="muted">Your Telegram account has two-step verification enabled.</p>
+          <label for="password">Telegram 2FA password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="512">
+          <button class="primary wide" type="submit">Unlock session <span aria-hidden="true">→</span></button>
+          <button class="quiet wide restart-auth" type="button">Start over</button>
+        </form>
+        <div id="channelStage" class="stage" hidden>
+          <h2>Choose your view</h2><p class="muted">Open a channel you can access. The slideshow starts at its newest media and moves backward.</p>
+          <form id="channelForm"><label for="channel">Channel</label><input id="channel" name="channel" required maxlength="300" placeholder="@channel, t.me/channel, or channel ID" autocomplete="off" spellcheck="false"><button class="primary wide" type="submit">Start slideshow <span aria-hidden="true">→</span></button></form>
+          <div class="list-heading"><span class="eyebrow">YOUR CHANNELS</span><button id="refreshChannels" class="quiet small" type="button">Refresh</button></div>
+          <div id="channels" class="channel-list" aria-label="Available Telegram channels"></div>
+          <div class="session-actions"><span class="fine">Encrypted login saved on this device</span><button id="logoutButton" class="quiet danger small" type="button">Sign out &amp; erase device data</button></div>
+        </div>
+        <p id="setupError" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section id="viewer" class="viewer" hidden aria-label="Channel slideshow">
+      <div class="viewer-heading"><div><span class="eyebrow">NOW VIEWING</span><h1 id="channelTitle">Channel</h1></div><button id="stopButton" class="quiet" type="button">Change channel <span aria-hidden="true">↗</span></button></div>
+      <div id="mediaStage" class="media-stage" tabindex="0" aria-label="Slideshow. Use arrow keys to navigate.">
+        <div id="mediaContainer" class="media-container"></div>
+        <div id="emptyMessage" class="empty-message"><span class="loader" aria-hidden="true"></span><span id="emptyText">Finding your first frame…</span></div>
+        <div id="itemOverlay" class="item-overlay"><div id="itemMeta" class="item-meta"></div><p id="itemCaption"></p></div>
+        <div id="playbackNotice" class="playback-notice" hidden><p id="playbackMessage">Tap to start video playback.</p><button id="resumeVideo" class="primary" type="button">Play video</button><button id="convertButton" class="quiet" type="button" hidden>Prepare Safari version</button></div>
+      </div>
+      <div class="viewer-controls" aria-label="Slideshow controls">
+        <div class="transport"><button id="prevButton" class="icon-button" type="button" aria-label="Previous newer media (Left arrow)" title="Previous · Left arrow">←</button><button id="pauseButton" class="play-button" type="button" aria-label="Pause slideshow (Space or P)">Ⅱ</button><button id="nextButton" class="icon-button" type="button" aria-label="Next older media (Right arrow)" title="Next · Right arrow">→</button></div>
+        <div class="speed-controls"><button id="fasterButton" class="icon-button" type="button" aria-label="Faster slideshow (Up arrow)">−</button><span><strong id="speedValue">3.0</strong><span class="muted"> s / frame</span></span><button id="slowerButton" class="icon-button" type="button" aria-label="Slower slideshow (Down arrow)">+</button></div>
+        <div class="view-controls"><button id="muteButton" class="quiet" type="button" aria-pressed="true">Muted</button><button id="overlayButton" class="quiet" type="button" aria-pressed="true">Info</button><button id="immersiveButton" class="quiet" type="button" aria-pressed="false">Expand</button><a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a></div>
+      </div>
+      <div class="viewer-status"><span id="statusText" role="status" aria-live="polite">Preparing media</span><span id="bufferText">0 ready ahead</span></div><div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div><p id="skipNotice" class="skip-notice" role="status" hidden></p>
+    </section>
+  </main>
+
+  <footer class="app-footer"><span>TELEGRAM SLIDESHOW · ON THIS DEVICE</span><span>Safari → Share → Add to Home Screen</span></footer>
+  <dialog id="cacheDialog" aria-labelledby="cacheTitle"><div class="dialog-heading"><h2 id="cacheTitle">Device cache</h2><button id="closeCache" class="icon-button" type="button" aria-label="Close cache settings">×</button></div><p class="muted cache-description">Media stays on this device. Safari controls the available space and may remove website data.</p><p id="cacheStats" class="cache-stats" role="status">Checking local storage…</p><form id="cacheForm"><label for="cacheBudget">Media budget (MiB)</label><input id="cacheBudget" type="number" inputmode="numeric" min="128" max="4096" step="1" value="512" required><button class="primary wide" type="submit">Save cache budget</button></form><div class="cache-actions"><button id="persistCache" class="quiet" type="button">Request persistent storage</button><button id="clearCache" class="quiet danger" type="button">Clear downloaded media</button></div><p class="fine">The lookahead targets 24 items, with a minimum of 20 when space and network allow. A byte budget also bounds large videos. Clearing media keeps your encrypted login. Add this app to the Home Screen for quick access; persistence remains subject to Safari.</p><p id="cacheError" class="error" role="alert" hidden></p></dialog>
+  <dialog id="helpDialog"><div class="dialog-heading"><h2>At your fingertips</h2><button id="closeHelp" class="icon-button" type="button" aria-label="Close keyboard help">×</button></div><p class="muted">Shortcuts work while viewing, including during video playback.</p><dl class="shortcut-list"><div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Next older / previous newer</dd></div><div><dt><kbd>↑</kbd> <kbd>+</kbd> <kbd>=</kbd></dt><dd>Faster slideshow</dd></div><div><dt><kbd>↓</kbd> <kbd>−</kbd> <kbd>_</kbd></dt><dd>Slower slideshow</dd></div><div><dt><kbd>Space</kbd> / <kbd>P</kbd></dt><dd>Pause / resume</dd></div><div><dt><kbd>M</kbd> / <kbd>O</kbd></dt><dd>Mute / show information</dd></div><div><dt><kbd>F</kbd> / <kbd>F11</kbd></dt><dd>Expand / fullscreen when available</dd></div><div><dt><kbd>F10</kbd></dt><dd>Restore normal view</dd></div><div><dt><kbd>PgUp</kbd> / <kbd>PgDn</kbd></dt><dd>Enlarge / shrink viewing area</dd></div><div><dt><kbd>Esc</kbd> / <kbd>Q</kbd></dt><dd>Stop and choose a channel</dd></div></dl><p class="fine">Swipe left for older media, right for newer. Safari may reserve some function keys. Use Expand and the touch controls whenever a key is unavailable.</p></dialog>
+</body>
+</html>
