@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <script type="module" crossorigin src="./assets/index-DifR20TU.js"></script>
+  <script type="module" crossorigin src="./assets/index-qwdOGOoz.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-tPCYddUs.css">
 </head>
 <body>
@@ -39,12 +39,22 @@
           <button class="primary wide" type="submit">Unlock this device <span aria-hidden="true">→</span></button>
           <p class="fine">Forgot it? Clear this site's data in Safari, then sign in again. Remove the old session in Telegram → Settings → Devices.</p>
         </form>
+        <div id="recoveryStage" class="stage" hidden>
+          <h2>Resume your session</h2>
+          <p id="recoveryMessage" class="muted" role="status"></p>
+          <button id="retrySession" class="primary wide" type="button">Retry</button>
+        </div>
         <form id="credentialsForm" class="stage" hidden autocomplete="off">
-          <h2>Connect Telegram</h2><p class="muted">Use your own API credentials from <a href="https://my.telegram.org/apps" target="_blank" rel="noopener noreferrer">my.telegram.org/apps ↗</a>.</p>
-          <label for="apiId">API ID</label><input id="apiId" name="api_id" type="text" inputmode="numeric" pattern="[0-9]+" required maxlength="12" placeholder="12345678" autocomplete="off">
-          <label for="apiHash">API hash</label><input id="apiHash" name="api_hash" type="password" required minlength="32" maxlength="32" placeholder="Your 32-character API hash" autocomplete="off" spellcheck="false">
+          <h2>Connect Telegram</h2>
+          <p id="savedApiHint" class="muted" hidden>Your API details are saved in this device’s vault. Enter your phone number to request a Telegram login code.</p>
+          <div id="apiFields">
+            <p class="muted">Use your own API credentials from <a href="https://my.telegram.org/apps" target="_blank" rel="noopener noreferrer">my.telegram.org/apps ↗</a>.</p>
+            <label for="apiId">API ID</label><input id="apiId" name="api_id" type="text" inputmode="numeric" pattern="[0-9]+" required maxlength="12" placeholder="12345678" autocomplete="off">
+            <label for="apiHash">API hash</label><input id="apiHash" name="api_hash" type="password" required minlength="32" maxlength="32" placeholder="Your 32-character API hash" autocomplete="off" spellcheck="false">
+          </div>
           <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required maxlength="32" placeholder="+1 555 123 4567" autocomplete="tel">
           <button class="primary wide" type="submit">Send login code <span aria-hidden="true">→</span></button>
+          <button id="changeApiDetails" class="quiet wide" type="button" aria-controls="apiFields" hidden>Use different API details</button>
           <p class="fine">This app connects directly to Telegram. Your saved API credentials and session are encrypted on this device; your phone code and Telegram password are not saved.</p>
         </form>
         <form id="codeForm" class="stage" hidden autocomplete="off">
@@ -66,6 +76,7 @@
           <div id="channels" class="channel-list" aria-label="Available Telegram channels"></div>
           <div class="session-actions"><span class="fine">Encrypted login saved on this device</span><button id="logoutButton" class="quiet danger small" type="button">Sign out &amp; erase device data</button></div>
         </div>
+        <p id="loginNotice" class="fine" role="status" hidden></p>
         <p id="setupError" class="error" role="alert" hidden></p>
       </div>
     </section>
