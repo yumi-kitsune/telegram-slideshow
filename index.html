@@ -11,8 +11,10 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <script type="module" crossorigin src="./assets/index-Lxna9klK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BfvuEaaj.css">
+
+
+  <script type="module" crossorigin src="./assets/index-B4oPZ5oo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DE-N37O0.css">
 </head>
 <body>
   <header class="app-header">
@@ -153,7 +155,12 @@
         </div>
       </div>
       <div class="viewer-status"><span id="statusText" role="status" aria-live="polite">Preparing media</span><span id="bufferText">0 ready ahead</span></div><div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div><p id="skipNotice" class="skip-notice" role="status" hidden></p>
+      <section id="loadingPanel" class="loading-panel" aria-label="Download progress" hidden>
+        <div class="loading-summary"><p id="downloadProgress" class="fine"></p><button id="skipWaitingItem" class="quiet small" type="button" aria-keyshortcuts="S" title="Skip the oldest waiting download for this slideshow (S)" disabled>Skip waiting item</button></div>
+        <details id="loadingDetails"><summary>Loading details</summary><pre id="loadingDetailsBody">Waiting for download status…</pre><p class="fine">These details contain counts and progress only. No chat names, message IDs, media, or credentials.</p><button id="copyLoadingDetails" class="quiet small" type="button">Copy details</button><span id="copyLoadingResult" class="fine" role="status"></span></details>
+      </section>
     </section>
+
   </main>
 
   <footer class="app-footer"><span>TELEGRAM SLIDESHOW · ON THIS DEVICE</span><span>Safari → Share → Add to Home Screen</span></footer>
@@ -168,6 +175,7 @@
       <div><dt><kbd>Space</kbd></dt><dd>Toggle automatic slide advance</dd></div>
       <div><dt><kbd>M</kbd></dt><dd>Mute this poster in the current chat or topic</dd></div>
       <div><dt><kbd>F</kbd></dt><dd>Add or remove this image from favorites</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Skip the oldest waiting download</dd></div>
       <div><dt><kbd>A</kbd></dt><dd>Mute or unmute video audio</dd></div>
       <div><dt><kbd>V</kbd></dt><dd>Toggle expanded view</dd></div>
       <div><dt><kbd>O</kbd></dt><dd>Show or hide slide information</dd></div>
