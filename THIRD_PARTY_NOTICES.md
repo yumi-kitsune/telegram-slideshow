@@ -31,6 +31,13 @@ The library is bundled locally. It is not loaded as a runtime script from a thir
 
 The core files are copied unchanged from the pinned npm package by `scripts/copy-ffmpeg.mjs`; this app does not rebuild or modify those binaries. The exact package version and integrity are retained in the lockfile. Upstream build scripts identify FFmpeg and codec revisions used for a rebuild. Preserve these notices, the license texts, and the source/build references when redistributing the converter.
 
+## Party QR codes
+
+The app generates and reads QR images locally with these bundled libraries.
+
+- `qrcode-generator` 2.0.4 by Kazuhiko Arase uses the MIT license. [Source](https://github.com/kazuhikoarase/qrcode-generator) · [License](LICENSES/qrcode-generator-MIT.txt)
+- `jsqr` 1.4.0 uses the Apache License 2.0. [Source](https://github.com/cozmo/jsQR) · [License](LICENSES/jsQR-Apache-2.0.txt)
+
 ## Browser runtime utilities
 
 | Package | Pinned version | License/source |
