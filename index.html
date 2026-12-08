@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
 
 
-  <script type="module" crossorigin src="./assets/index-CVH7bCxT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-nYTI3LDu.css">
+  <script type="module" crossorigin src="./assets/index-CxCvrQzg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DxajvQvv.css">
 </head>
 <body>
   <header class="app-header">
@@ -140,12 +140,12 @@
           <button id="pauseButton" class="play-button" type="button" aria-label="Pause automatic slide advance" aria-keyshortcuts="P R Space" title="Pause (P) or resume (R) automatic slide advance. Space toggles.">Ⅱ</button>
           <button id="nextButton" class="icon-button" type="button" aria-label="Next slide" aria-keyshortcuts="ArrowRight" title="Next slide (Right arrow)">→</button>
         </div>
-        <div class="speed-controls" title="Video slides use five times the image interval">
+        <div id="speedControls" class="speed-controls" title="Video slides use five times the image interval">
           <button id="fasterButton" class="icon-button" type="button" aria-label="Shorten time per slide" aria-keyshortcuts="ArrowUp" title="Advance slides faster (Up arrow)">−</button>
           <span><strong id="speedValue">3.0</strong><span class="muted"> s / image</span></span>
           <button id="slowerButton" class="icon-button" type="button" aria-label="Lengthen time per slide" aria-keyshortcuts="ArrowDown" title="Advance slides more slowly (Down arrow)">+</button>
         </div>
-        <div class="view-controls">
+        <div id="viewControls" class="view-controls">
           <button id="favoriteToggle" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="F" title="Add or remove this image from favorites (F)" hidden>Save favorite</button>
           <button id="muteButton" class="quiet" type="button" aria-pressed="true" aria-label="Mute video audio" aria-keyshortcuts="A" title="Mute or unmute video audio (A)">Muted</button>
           <button id="mutePoster" class="quiet" type="button" aria-keyshortcuts="M" title="Mute this poster in the selected source (M)" disabled>Mute poster</button>
@@ -154,6 +154,7 @@
           <button id="immersiveButton" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="V F11" title="Toggle expanded view (V)">Expand</button>
           <a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a>
         </div>
+        <button id="immersiveMore" class="icon-button immersive-more" type="button" aria-label="Show more controls" aria-expanded="false" aria-controls="speedControls viewControls" title="More controls">⋯</button>
       </div>
       <div class="viewer-status"><span id="statusText" role="status" aria-live="polite">Preparing media</span><span id="bufferText">0 ready ahead</span></div><div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div><p id="skipNotice" class="skip-notice" role="status" hidden></p>
       <section id="loadingPanel" class="loading-panel" aria-label="Download progress" hidden>
