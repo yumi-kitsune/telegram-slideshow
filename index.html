@@ -11,13 +11,13 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <script type="module" crossorigin src="./assets/index-BAXW7EIX.js"></script>
+  <script type="module" crossorigin src="./assets/index-D6zJ1AOF.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BfvuEaaj.css">
 </head>
 <body>
   <header class="app-header">
     <a class="brand" href="./" aria-label="Telegram Slideshow home"><span class="brand-icon" aria-hidden="true">↗</span><span>Telegram <strong>Slideshow</strong></span></a>
-    <div class="header-actions"><button id="cacheButton" class="quiet" type="button">Cache</button><button id="lockButton" class="quiet" type="button" hidden>Lock</button><button id="helpButton" class="quiet" type="button">Keys <kbd>?</kbd></button></div>
+    <div class="header-actions"><button id="cacheButton" class="quiet" type="button">Cache</button><button id="lockButton" class="quiet" type="button" hidden>Lock</button><button id="helpButton" class="quiet" type="button" aria-label="Keyboard shortcuts" aria-keyshortcuts="H" title="Keyboard shortcuts (H)">Keys <kbd>H</kbd></button></div>
   </header>
 
   <main>
@@ -124,17 +124,32 @@
     </section>
 
     <section id="viewer" class="viewer" hidden aria-label="Telegram slideshow">
-      <div class="viewer-heading"><div><span class="eyebrow">NOW VIEWING</span><h1 id="channelTitle">Slideshow</h1></div><button id="stopButton" class="quiet" type="button"><span id="viewerExitLabel">Edit mix</span> <span aria-hidden="true">↗</span></button></div>
-      <div id="mediaStage" class="media-stage" tabindex="0" aria-label="Slideshow. Use arrow keys to navigate.">
+      <div class="viewer-heading"><div><span class="eyebrow">NOW VIEWING</span><h1 id="channelTitle">Slideshow</h1></div><button id="stopButton" class="quiet" type="button" aria-keyshortcuts="Q Escape" title="Return to the mix or favorites (Q)"><span id="viewerExitLabel">Edit mix</span> <span aria-hidden="true">↗</span></button></div>
+      <div id="mediaStage" class="media-stage" tabindex="0" aria-label="Slideshow. Right and left arrows change slides. Press H for all shortcuts.">
         <div id="mediaContainer" class="media-container"></div>
         <div id="emptyMessage" class="empty-message"><span class="loader" aria-hidden="true"></span><span id="emptyText">Finding your first frame…</span></div>
         <div id="itemOverlay" class="item-overlay"><div id="itemMeta" class="item-meta"></div><p id="itemCaption"></p></div>
-        <div id="playbackNotice" class="playback-notice" hidden><p id="playbackMessage">Tap to start video playback.</p><button id="resumeVideo" class="primary" type="button">Play video</button><button id="convertButton" class="quiet" type="button" hidden>Prepare Safari version</button></div>
+        <div id="playbackNotice" class="playback-notice" hidden><p id="playbackMessage">Tap to start video playback.</p><button id="resumeVideo" class="primary" type="button" title="Play the current video">Play video</button><button id="convertButton" class="quiet" type="button" hidden>Prepare Safari version</button></div>
       </div>
       <div class="viewer-controls" aria-label="Slideshow controls">
-        <div class="transport"><button id="prevButton" class="icon-button" type="button" aria-label="Previous slide (Left arrow)" title="Previous · Left arrow">←</button><button id="pauseButton" class="play-button" type="button" aria-label="Pause slideshow (Space or P)">Ⅱ</button><button id="nextButton" class="icon-button" type="button" aria-label="Next slide (Right arrow)" title="Next · Right arrow">→</button></div>
-        <div class="speed-controls"><button id="fasterButton" class="icon-button" type="button" aria-label="Faster slideshow (Up arrow)">−</button><span><strong id="speedValue">3.0</strong><span class="muted"> s / frame</span></span><button id="slowerButton" class="icon-button" type="button" aria-label="Slower slideshow (Down arrow)">+</button></div>
-        <div class="view-controls"><button id="favoriteToggle" class="quiet" type="button" aria-pressed="false" hidden>Save favorite</button><button id="muteButton" class="quiet" type="button" aria-pressed="true" aria-label="Mute video audio">Muted</button><button id="mutePoster" class="quiet" type="button" disabled>Mute poster</button><button id="overlayButton" class="quiet" type="button" aria-pressed="false">Info</button><button id="immersiveButton" class="quiet" type="button" aria-pressed="false">Expand</button><a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a></div>
+        <div class="transport">
+          <button id="prevButton" class="icon-button" type="button" aria-label="Previous slide" aria-keyshortcuts="ArrowLeft" title="Previous slide (Left arrow)">←</button>
+          <button id="pauseButton" class="play-button" type="button" aria-label="Pause automatic slide advance" aria-keyshortcuts="P R Space" title="Pause (P) or resume (R) automatic slide advance. Space toggles.">Ⅱ</button>
+          <button id="nextButton" class="icon-button" type="button" aria-label="Next slide" aria-keyshortcuts="ArrowRight" title="Next slide (Right arrow)">→</button>
+        </div>
+        <div class="speed-controls">
+          <button id="fasterButton" class="icon-button" type="button" aria-label="Shorten time per slide" aria-keyshortcuts="ArrowUp" title="Advance slides faster (Up arrow)">−</button>
+          <span><strong id="speedValue">3.0</strong><span class="muted"> s / slide</span></span>
+          <button id="slowerButton" class="icon-button" type="button" aria-label="Lengthen time per slide" aria-keyshortcuts="ArrowDown" title="Advance slides more slowly (Down arrow)">+</button>
+        </div>
+        <div class="view-controls">
+          <button id="favoriteToggle" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="F" title="Add or remove this image from favorites (F)" hidden>Save favorite</button>
+          <button id="muteButton" class="quiet" type="button" aria-pressed="true" aria-label="Mute video audio" aria-keyshortcuts="A" title="Mute or unmute video audio (A)">Muted</button>
+          <button id="mutePoster" class="quiet" type="button" aria-keyshortcuts="M" title="Mute this poster in the selected source (M)" disabled>Mute poster</button>
+          <button id="overlayButton" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="O" title="Show or hide slide information (O)">Info</button>
+          <button id="immersiveButton" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="V F11" title="Toggle expanded view (V)">Expand</button>
+          <a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a>
+        </div>
       </div>
       <div class="viewer-status"><span id="statusText" role="status" aria-live="polite">Preparing media</span><span id="bufferText">0 ready ahead</span></div><div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div><p id="skipNotice" class="skip-notice" role="status" hidden></p>
     </section>
@@ -142,6 +157,23 @@
 
   <footer class="app-footer"><span>TELEGRAM SLIDESHOW · ON THIS DEVICE</span><span>Safari → Share → Add to Home Screen</span></footer>
   <dialog id="cacheDialog" aria-labelledby="cacheTitle"><div class="dialog-heading"><h2 id="cacheTitle">Device cache</h2><button id="closeCache" class="icon-button" type="button" aria-label="Close cache settings">×</button></div><p class="muted cache-description">Media stays on this device. Safari controls the available space and may remove website data.</p><p id="cacheStats" class="cache-stats" role="status">Checking local storage…</p><form id="cacheForm"><label for="cacheBudget">Media budget (MiB)</label><input id="cacheBudget" type="number" inputmode="numeric" min="128" max="4096" step="1" value="512" required><button class="primary wide" type="submit">Save cache budget</button></form><div class="cache-actions"><button id="persistCache" class="quiet" type="button">Request persistent storage</button><button id="clearCache" class="quiet danger" type="button">Clear downloaded media</button></div><p class="fine">The lookahead targets 24 items, with a minimum of 20 when space and network allow. A byte budget also bounds large videos. Clearing media keeps your encrypted login. Add this app to the Home Screen for quick access; persistence remains subject to Safari.</p><p id="cacheError" class="error" role="alert" hidden></p></dialog>
-  <dialog id="helpDialog"><div class="dialog-heading"><h2>At your fingertips</h2><button id="closeHelp" class="icon-button" type="button" aria-label="Close keyboard help">×</button></div><p class="muted">Shortcuts work while viewing, including during video playback.</p><dl class="shortcut-list"><div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Next / previous slide</dd></div><div><dt><kbd>↑</kbd> <kbd>+</kbd> <kbd>=</kbd></dt><dd>Faster slideshow</dd></div><div><dt><kbd>↓</kbd> <kbd>−</kbd> <kbd>_</kbd></dt><dd>Slower slideshow</dd></div><div><dt><kbd>Space</kbd> / <kbd>P</kbd></dt><dd>Pause / resume</dd></div><div><dt><kbd>M</kbd> / <kbd>O</kbd></dt><dd>Mute audio / show information</dd></div><div><dt><kbd>F</kbd> / <kbd>F11</kbd></dt><dd>Expand / fullscreen when available</dd></div><div><dt><kbd>F10</kbd></dt><dd>Restore normal view</dd></div><div><dt><kbd>PgUp</kbd> / <kbd>PgDn</kbd></dt><dd>Enlarge / shrink viewing area</dd></div><div><dt><kbd>Esc</kbd> / <kbd>Q</kbd></dt><dd>Return to the mix or favorites</dd></div></dl><p class="fine">Swipe left for the next slide or right for the previous one. Safari may reserve some function keys. Use Expand and the touch controls whenever a key is unavailable.</p></dialog>
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-heading"><h2 id="helpTitle">Keyboard shortcuts</h2><button id="closeHelp" class="icon-button" type="button" aria-label="Close keyboard help">×</button></div>
+    <p class="muted">Press these keys while viewing a slide. Use the video’s own controls to play, pause, or seek within a clip.</p>
+    <dl class="shortcut-list">
+      <div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Next / previous slide</dd></div>
+      <div><dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Shorter / longer time per slide</dd></div>
+      <div><dt><kbd>P</kbd> / <kbd>R</kbd></dt><dd>Pause / resume automatic slide advance</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Toggle automatic slide advance</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Mute this poster in the current chat or topic</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Add or remove this image from favorites</dd></div>
+      <div><dt><kbd>A</kbd></dt><dd>Mute or unmute video audio</dd></div>
+      <div><dt><kbd>V</kbd></dt><dd>Toggle expanded view</dd></div>
+      <div><dt><kbd>O</kbd></dt><dd>Show or hide slide information</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Open keyboard help</dd></div>
+      <div><dt><kbd>Q</kbd> / <kbd>Esc</kbd></dt><dd>Return to the mix or favorites</dd></div>
+    </dl>
+    <p class="fine">Swipe left for the next slide or right for the previous one.</p>
+  </dialog>
 </body>
 </html>
