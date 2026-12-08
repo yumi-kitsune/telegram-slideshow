@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <script type="module" crossorigin src="./assets/index-CPZJgPP2.js"></script>
+  <script type="module" crossorigin src="./assets/index-WW2a5XKc.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BfvuEaaj.css">
 </head>
 <body>
@@ -43,7 +43,7 @@
           <h2>Resume your session</h2>
           <p id="recoveryMessage" class="muted" role="status"></p>
           <button id="retrySession" class="primary wide" type="button">Retry</button>
-          <button class="quiet wide restart-auth" type="button">Start a new Telegram login</button>
+          <button class="quiet wide restart-auth" type="button">Sign in with phone instead</button>
         </div>
         <form id="credentialsForm" class="stage" hidden autocomplete="off">
           <h2>Connect Telegram</h2>
@@ -138,9 +138,9 @@
           <button id="pauseButton" class="play-button" type="button" aria-label="Pause automatic slide advance" aria-keyshortcuts="P R Space" title="Pause (P) or resume (R) automatic slide advance. Space toggles.">Ⅱ</button>
           <button id="nextButton" class="icon-button" type="button" aria-label="Next slide" aria-keyshortcuts="ArrowRight" title="Next slide (Right arrow)">→</button>
         </div>
-        <div class="speed-controls">
+        <div class="speed-controls" title="Video slides use five times the image interval">
           <button id="fasterButton" class="icon-button" type="button" aria-label="Shorten time per slide" aria-keyshortcuts="ArrowUp" title="Advance slides faster (Up arrow)">−</button>
-          <span><strong id="speedValue">3.0</strong><span class="muted"> s / slide</span></span>
+          <span><strong id="speedValue">3.0</strong><span class="muted"> s / image</span></span>
           <button id="slowerButton" class="icon-button" type="button" aria-label="Lengthen time per slide" aria-keyshortcuts="ArrowDown" title="Advance slides more slowly (Down arrow)">+</button>
         </div>
         <div class="view-controls">
@@ -163,7 +163,7 @@
     <p class="muted">Press these keys while viewing a slide. Use the video’s own controls to play, pause, or seek within a clip.</p>
     <dl class="shortcut-list">
       <div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Next / previous slide</dd></div>
-      <div><dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Shorter / longer time per slide</dd></div>
+      <div><dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Shorter / longer image interval · videos use 5×</dd></div>
       <div><dt><kbd>P</kbd> / <kbd>R</kbd></dt><dd>Pause / resume automatic slide advance</dd></div>
       <div><dt><kbd>Space</kbd></dt><dd>Toggle automatic slide advance</dd></div>
       <div><dt><kbd>M</kbd></dt><dd>Mute this poster in the current chat or topic</dd></div>
