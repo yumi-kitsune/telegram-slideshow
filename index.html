@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
 
 
-  <script type="module" crossorigin src="./assets/index-B4oPZ5oo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DE-N37O0.css">
+  <script type="module" crossorigin src="./assets/index-BAbQgbnw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-nYTI3LDu.css">
 </head>
 <body>
   <header class="app-header">
@@ -149,6 +149,7 @@
           <button id="favoriteToggle" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="F" title="Add or remove this image from favorites (F)" hidden>Save favorite</button>
           <button id="muteButton" class="quiet" type="button" aria-pressed="true" aria-label="Mute video audio" aria-keyshortcuts="A" title="Mute or unmute video audio (A)">Muted</button>
           <button id="mutePoster" class="quiet" type="button" aria-keyshortcuts="M" title="Mute this poster in the selected source (M)" disabled>Mute poster</button>
+          <button id="imageSizingButton" class="quiet" type="button" aria-keyshortcuts="Z" title="Show the whole image, centered. Switch to Crop (Z)">Image: Fit</button>
           <button id="overlayButton" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="O" title="Show or hide slide information (O)">Info</button>
           <button id="immersiveButton" class="quiet" type="button" aria-pressed="false" aria-keyshortcuts="V F11" title="Toggle expanded view (V)">Expand</button>
           <a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a>
@@ -179,10 +180,12 @@
       <div><dt><kbd>A</kbd></dt><dd>Mute or unmute video audio</dd></div>
       <div><dt><kbd>V</kbd></dt><dd>Toggle expanded view</dd></div>
       <div><dt><kbd>O</kbd></dt><dd>Show or hide slide information</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Cycle image sizing: Fit → Crop → Stretch</dd></div>
       <div><dt><kbd>H</kbd></dt><dd>Open keyboard help</dd></div>
       <div><dt><kbd>Q</kbd> / <kbd>Esc</kbd></dt><dd>Return to the mix or favorites</dd></div>
     </dl>
     <p class="fine">Swipe left for the next slide or right for the previous one.</p>
+    <p class="fine">Image sizing: Fit shows the whole image; Crop fills the frame and trims the edges; Stretch fills the frame and changes the image’s proportions. Images stay centered. Your choice is saved on this device; videos keep their proportions.</p>
   </dialog>
 </body>
 </html>
