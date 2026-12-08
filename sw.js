@@ -1,6 +1,6 @@
 /* Static assets only. Telegram sessions and media never enter the HTTP cache. */
 const PREFIX = 'tg-slideshow-shell-';
-const VERSION = PREFIX + '2.0.0-115b15b7b913';
+const VERSION = PREFIX + '2.0.0-ed15cb621548';
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);

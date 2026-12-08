@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <script type="module" crossorigin src="./assets/index-D0AeLwLt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-z-mdoVxN.css">
+  <script type="module" crossorigin src="./assets/index-B9xJz4Jq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BfvuEaaj.css">
 </head>
 <body>
   <header class="app-header">
@@ -70,35 +70,52 @@
           <button class="quiet wide restart-auth" type="button">Start over</button>
         </form>
         <div id="channelStage" class="stage" hidden>
-          <h2>Choose your mix</h2>
-          <p class="muted">Add chats or individual forum topics, then set how often each appears.</p>
-          <div class="source-library">
-            <div class="picker-heading"><label for="sourceChat">Your chats</label><button id="reloadChats" class="quiet small" type="button">Refresh</button></div>
-            <select id="sourceChat"><option value="">Choose a chat…</option></select>
-            <details class="manual-lookup" id="manualLookup"><summary>Find a chat by link or ID</summary>
-              <form id="channelForm">
-                <label for="channel">Username, link, or chat ID</label>
-                <div class="lookup-controls"><input id="channel" name="channel" required maxlength="300" placeholder="@channel or t.me/channel" autocomplete="off" spellcheck="false"><button id="findChat" class="quiet" type="submit">Find chat</button></div>
-              </form>
-            </details>
-            <p id="sourceStatus" class="fine picker-status" role="status" hidden></p>
-            <div id="sourceOptions" class="source-options" hidden>
-              <div class="picker-heading"><span id="selectedChatName" class="picker-name"></span><button id="addWholeChat" type="button" class="quiet small">Add chat</button></div>
-              <section id="topicOptions" aria-labelledby="topicHeading" hidden>
-                <h3 id="topicHeading">Topics</h3>
-                <ul id="topicsList" class="picker-list topic-list"></ul>
-                <button id="moreTopics" class="quiet small" type="button" hidden>Load more topics</button>
-              </section>
+          <div id="mixPanel">
+            <div class="collection-heading">
+              <h2>Choose your mix</h2>
+              <button id="openFavorites" class="quiet collection-link" type="button" aria-controls="favoritesPanel">Favorites <span id="favoriteCount" hidden></span></button>
             </div>
+            <p class="muted">Add chats or individual forum topics, then set how often each appears.</p>
+            <div class="source-library">
+              <div class="picker-heading"><label for="sourceChat">Your chats</label><button id="reloadChats" class="quiet small" type="button">Refresh</button></div>
+              <select id="sourceChat"><option value="">Choose a chat…</option></select>
+              <details class="manual-lookup" id="manualLookup"><summary>Find a chat by link or ID</summary>
+                <form id="channelForm">
+                  <label for="channel">Username, link, or chat ID</label>
+                  <div class="lookup-controls"><input id="channel" name="channel" required maxlength="300" placeholder="@channel or t.me/channel" autocomplete="off" spellcheck="false"><button id="findChat" class="quiet" type="submit">Find chat</button></div>
+                </form>
+              </details>
+              <p id="sourceStatus" class="fine picker-status" role="status" hidden></p>
+              <div id="sourceOptions" class="source-options" hidden>
+                <div class="picker-heading"><span id="selectedChatName" class="picker-name"></span><button id="addWholeChat" type="button" class="quiet small">Add chat</button></div>
+                <section id="topicOptions" aria-labelledby="topicHeading" hidden>
+                  <h3 id="topicHeading">Topics</h3>
+                  <ul id="topicsList" class="picker-list topic-list"></ul>
+                  <button id="moreTopics" class="quiet small" type="button" hidden>Load more topics</button>
+                </section>
+              </div>
+            </div>
+            <form id="mixForm" class="mix-form">
+              <div class="picker-heading"><h3>Your mix</h3><button id="balanceWeights" type="button" class="quiet small" hidden>Split equally</button></div>
+              <p id="emptyMix" class="fine">Choose a chat above to add your first source.</p>
+              <ul id="selectedSources" class="picker-list"></ul>
+              <p id="weightTotal" class="weight-total" role="status" hidden></p>
+              <button id="startMix" class="primary wide" type="submit" disabled>Start slideshow <span aria-hidden="true">→</span></button>
+            </form>
+            <details id="mutedPanel" class="muted-panel" hidden><summary>Muted posters <span id="mutedCount"></span></summary><ul id="mutedPosters" class="picker-list"></ul></details>
           </div>
-          <form id="mixForm" class="mix-form">
-            <div class="picker-heading"><h3>Your mix</h3><button id="balanceWeights" type="button" class="quiet small" hidden>Split equally</button></div>
-            <p id="emptyMix" class="fine">Choose a chat above to add your first source.</p>
-            <ul id="selectedSources" class="picker-list"></ul>
-            <p id="weightTotal" class="weight-total" role="status" hidden></p>
-            <button id="startMix" class="primary wide" type="submit" disabled>Start slideshow <span aria-hidden="true">→</span></button>
-          </form>
-          <details id="mutedPanel" class="muted-panel" hidden><summary>Muted posters <span id="mutedCount"></span></summary><ul id="mutedPosters" class="picker-list"></ul></details>
+          <section id="favoritesPanel" aria-labelledby="favoritesHeading" hidden>
+            <div class="collection-heading">
+              <h2 id="favoritesHeading" tabindex="-1">Favorites</h2>
+              <button id="favoritesBack" class="quiet collection-link" type="button">Back to mix</button>
+            </div>
+            <p id="favoritesSummary" class="fine favorites-summary" role="status"></p>
+            <p id="emptyFavorites" class="muted" hidden>Save an image during a slideshow to find it here.</p>
+            <button id="playFavorites" class="primary wide" type="button" disabled>Play favorites <span aria-hidden="true">→</span></button>
+            <ul id="favoritesList" class="picker-list" aria-label="Saved images"></ul>
+            <button id="moreFavorites" class="quiet wide" type="button" hidden>Load more favorites</button>
+            <button id="retryFavorites" class="quiet wide" type="button" hidden>Retry loading favorites</button>
+          </section>
           <div class="session-actions"><span class="fine">Encrypted login saved on this device</span><button id="logoutButton" class="quiet danger small" type="button">Sign out &amp; erase device data</button></div>
         </div>
         <p id="loginNotice" class="fine" role="status" hidden></p>
@@ -107,7 +124,7 @@
     </section>
 
     <section id="viewer" class="viewer" hidden aria-label="Telegram slideshow">
-      <div class="viewer-heading"><div><span class="eyebrow">NOW VIEWING</span><h1 id="channelTitle">Slideshow</h1></div><button id="stopButton" class="quiet" type="button">Edit mix <span aria-hidden="true">↗</span></button></div>
+      <div class="viewer-heading"><div><span class="eyebrow">NOW VIEWING</span><h1 id="channelTitle">Slideshow</h1></div><button id="stopButton" class="quiet" type="button"><span id="viewerExitLabel">Edit mix</span> <span aria-hidden="true">↗</span></button></div>
       <div id="mediaStage" class="media-stage" tabindex="0" aria-label="Slideshow. Use arrow keys to navigate.">
         <div id="mediaContainer" class="media-container"></div>
         <div id="emptyMessage" class="empty-message"><span class="loader" aria-hidden="true"></span><span id="emptyText">Finding your first frame…</span></div>
@@ -117,7 +134,7 @@
       <div class="viewer-controls" aria-label="Slideshow controls">
         <div class="transport"><button id="prevButton" class="icon-button" type="button" aria-label="Previous slide (Left arrow)" title="Previous · Left arrow">←</button><button id="pauseButton" class="play-button" type="button" aria-label="Pause slideshow (Space or P)">Ⅱ</button><button id="nextButton" class="icon-button" type="button" aria-label="Next slide (Right arrow)" title="Next · Right arrow">→</button></div>
         <div class="speed-controls"><button id="fasterButton" class="icon-button" type="button" aria-label="Faster slideshow (Up arrow)">−</button><span><strong id="speedValue">3.0</strong><span class="muted"> s / frame</span></span><button id="slowerButton" class="icon-button" type="button" aria-label="Slower slideshow (Down arrow)">+</button></div>
-        <div class="view-controls"><button id="muteButton" class="quiet" type="button" aria-pressed="true" aria-label="Mute video audio">Muted</button><button id="mutePoster" class="quiet" type="button" disabled>Mute poster</button><button id="overlayButton" class="quiet" type="button" aria-pressed="false">Info</button><button id="immersiveButton" class="quiet" type="button" aria-pressed="false">Expand</button><a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a></div>
+        <div class="view-controls"><button id="favoriteToggle" class="quiet" type="button" aria-pressed="false" hidden>Save favorite</button><button id="muteButton" class="quiet" type="button" aria-pressed="true" aria-label="Mute video audio">Muted</button><button id="mutePoster" class="quiet" type="button" disabled>Mute poster</button><button id="overlayButton" class="quiet" type="button" aria-pressed="false">Info</button><button id="immersiveButton" class="quiet" type="button" aria-pressed="false">Expand</button><a id="originalLink" class="quiet" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution original" hidden>Original ↗</a></div>
       </div>
       <div class="viewer-status"><span id="statusText" role="status" aria-live="polite">Preparing media</span><span id="bufferText">0 ready ahead</span></div><div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div><p id="skipNotice" class="skip-notice" role="status" hidden></p>
     </section>
@@ -125,6 +142,6 @@
 
   <footer class="app-footer"><span>TELEGRAM SLIDESHOW · ON THIS DEVICE</span><span>Safari → Share → Add to Home Screen</span></footer>
   <dialog id="cacheDialog" aria-labelledby="cacheTitle"><div class="dialog-heading"><h2 id="cacheTitle">Device cache</h2><button id="closeCache" class="icon-button" type="button" aria-label="Close cache settings">×</button></div><p class="muted cache-description">Media stays on this device. Safari controls the available space and may remove website data.</p><p id="cacheStats" class="cache-stats" role="status">Checking local storage…</p><form id="cacheForm"><label for="cacheBudget">Media budget (MiB)</label><input id="cacheBudget" type="number" inputmode="numeric" min="128" max="4096" step="1" value="512" required><button class="primary wide" type="submit">Save cache budget</button></form><div class="cache-actions"><button id="persistCache" class="quiet" type="button">Request persistent storage</button><button id="clearCache" class="quiet danger" type="button">Clear downloaded media</button></div><p class="fine">The lookahead targets 24 items, with a minimum of 20 when space and network allow. A byte budget also bounds large videos. Clearing media keeps your encrypted login. Add this app to the Home Screen for quick access; persistence remains subject to Safari.</p><p id="cacheError" class="error" role="alert" hidden></p></dialog>
-  <dialog id="helpDialog"><div class="dialog-heading"><h2>At your fingertips</h2><button id="closeHelp" class="icon-button" type="button" aria-label="Close keyboard help">×</button></div><p class="muted">Shortcuts work while viewing, including during video playback.</p><dl class="shortcut-list"><div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Next / previous slide</dd></div><div><dt><kbd>↑</kbd> <kbd>+</kbd> <kbd>=</kbd></dt><dd>Faster slideshow</dd></div><div><dt><kbd>↓</kbd> <kbd>−</kbd> <kbd>_</kbd></dt><dd>Slower slideshow</dd></div><div><dt><kbd>Space</kbd> / <kbd>P</kbd></dt><dd>Pause / resume</dd></div><div><dt><kbd>M</kbd> / <kbd>O</kbd></dt><dd>Mute audio / show information</dd></div><div><dt><kbd>F</kbd> / <kbd>F11</kbd></dt><dd>Expand / fullscreen when available</dd></div><div><dt><kbd>F10</kbd></dt><dd>Restore normal view</dd></div><div><dt><kbd>PgUp</kbd> / <kbd>PgDn</kbd></dt><dd>Enlarge / shrink viewing area</dd></div><div><dt><kbd>Esc</kbd> / <kbd>Q</kbd></dt><dd>Stop and edit the mix</dd></div></dl><p class="fine">Swipe left for the next slide or right for the previous one. Safari may reserve some function keys. Use Expand and the touch controls whenever a key is unavailable.</p></dialog>
+  <dialog id="helpDialog"><div class="dialog-heading"><h2>At your fingertips</h2><button id="closeHelp" class="icon-button" type="button" aria-label="Close keyboard help">×</button></div><p class="muted">Shortcuts work while viewing, including during video playback.</p><dl class="shortcut-list"><div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Next / previous slide</dd></div><div><dt><kbd>↑</kbd> <kbd>+</kbd> <kbd>=</kbd></dt><dd>Faster slideshow</dd></div><div><dt><kbd>↓</kbd> <kbd>−</kbd> <kbd>_</kbd></dt><dd>Slower slideshow</dd></div><div><dt><kbd>Space</kbd> / <kbd>P</kbd></dt><dd>Pause / resume</dd></div><div><dt><kbd>M</kbd> / <kbd>O</kbd></dt><dd>Mute audio / show information</dd></div><div><dt><kbd>F</kbd> / <kbd>F11</kbd></dt><dd>Expand / fullscreen when available</dd></div><div><dt><kbd>F10</kbd></dt><dd>Restore normal view</dd></div><div><dt><kbd>PgUp</kbd> / <kbd>PgDn</kbd></dt><dd>Enlarge / shrink viewing area</dd></div><div><dt><kbd>Esc</kbd> / <kbd>Q</kbd></dt><dd>Return to the mix or favorites</dd></div></dl><p class="fine">Swipe left for the next slide or right for the previous one. Safari may reserve some function keys. Use Expand and the touch controls whenever a key is unavailable.</p></dialog>
 </body>
 </html>
