@@ -1,0 +1,1 @@
+var e=4e7,t=1e7;export{e as n,t};
